@@ -75,4 +75,9 @@ jobs:
           registry: ghcr.io 
           username: ${{ github.actor }} 
           password: ${{ secrets.GITHUB_TOKEN }} 
-      - run: docker push "$IMAGE" 
+      - run: docker push "$IMAGE"
+      - uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610   #v0 
+        with: 
+          image: ${{ env.IMAGE }} 
+          format: spdx-json 
+          artifact-name: sbom.spdx.json
