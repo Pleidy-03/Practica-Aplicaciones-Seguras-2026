@@ -29,3 +29,19 @@ def test_invalid_module_id():
 def test_offline_samples():
     assert len(huella_de_ficha_ficticia()) == 32
     assert 100000 <= codigo_de_demostracion() <= 999999
+
+
+def test_health():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_security_headers():
+    response = client.get("/health")
+    assert response.status_code == 200
+
+    assert response.headers["Content-Security-Policy"] == "default-src 'self'"
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["Strict-Transport-Security"] == "max-age=31536000"
