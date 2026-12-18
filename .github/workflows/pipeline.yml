@@ -14,13 +14,18 @@ jobs:
     steps: 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  #v4 
         with: 
-          fetch-depth: 0 
+          fetch-depth: 0
+      - name: Generar reporte de cobertura
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -m pip install --only-binary=:all: pytest-cov==7.1.0
+          python -m pytest --cov=app --cov-report=xml:coverage.xml
       - uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703  #v5 
         env: 
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} 
           SONAR_HOST_URL: https://sonarcloud.io 
         with: 
-          args: -Dsonar.qualitygate.wait=true
+          args: -Dsonar.qualitygate.wait=true -Dsonar.python.coverage.reportPaths=coverage.xml      
   secretos: 
     runs-on: ubuntu-latest 
     steps: 
@@ -87,3 +92,7 @@ jobs:
         run: |
           IMG_URL=$(jq -rn --arg u "$IMAGE" '$u|@uri')
           curl -fsS -o /dev/null -X POST "${DEPLOY_HOOK}&imgURL=${IMG_URL}"
+      - name: Marcar la imagen en producción
+        run: |
+          docker tag "$IMAGE" "${IMAGE%:*}:produccion"
+          docker push "${IMAGE%:*}:produccion"
