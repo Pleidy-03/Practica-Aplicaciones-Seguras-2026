@@ -3,7 +3,19 @@ import sqlite3
 from fastapi import FastAPI, HTTPException
 
 app = FastAPI(title="Aplicaciones Seguras UTP")
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
+
+@app.middleware("http")
+async def cabeceras_seguras(request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = "default-src 'self'"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return response
 
 def build_catalog():
     with sqlite3.connect(":memory:") as database:
