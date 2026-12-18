@@ -1,8 +1,35 @@
 import sqlite3
+import logging
 #Solo para comprobar que funciona el action
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(message)s"
+)
+
+log = logging.getLogger("seguridad")
 
 app = FastAPI(title="Aplicaciones Seguras UTP")
+@app.exception_handler(HTTPException)
+async def registrar_error_http(request: Request, exc: HTTPException):
+    if exc.status_code == 403:
+        log.warning("acceso_denegado ruta=%s", request.url.path)
+
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"detail": exc.detail}
+    )
+
+@app.exception_handler(Exception)
+async def registrar_error_500(request: Request, exc: Exception):
+    log.error("error_interno ruta=%s", request.url.path)
+
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Error interno del servidor"}
+    )
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -55,5 +82,6 @@ def get_module(module_id: int):
     finally:
         database.close()
     if row is None:
-        raise HTTPException(status_code=404, detail="Módulo inexistente")
+       log.warning("modulo_no_encontrado")    
+       raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
