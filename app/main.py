@@ -3,6 +3,9 @@ import logging
 #Solo para comprobar que funciona el action
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+import secrets
+import os
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -87,11 +90,33 @@ def get_module(module_id: int):
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
 
 
-@app.post("/login-demo")
-def login_demo():
-    log.warning("login_fallido")
+class Credenciales(BaseModel):
+    usuario: str
+    password: str
 
-    raise HTTPException(
-        status_code=401,
-        detail="Credenciales incorrectas"
-    )
+
+@app.post("/login-demo")
+def login_demo(datos: Credenciales):
+    usuario_valido = os.environ.get("DEMO_USER")
+    password_valida = os.environ.get("DEMO_PASSWORD")
+
+    if not usuario_valido or not password_valida:
+        raise HTTPException(
+            status_code=503,
+            detail="Autenticación de prueba no configurada"
+        )
+
+    if not (
+        secrets.compare_digest(datos.usuario, usuario_valido)
+        and secrets.compare_digest(datos.password, password_valida)
+    ):
+        log.warning("login_fallido")
+        raise HTTPException(
+            status_code=401,
+            detail="Credenciales incorrectas"
+        )
+
+    return {"mensaje": "Inicio de sesión correcto"}
+        
+
+  
