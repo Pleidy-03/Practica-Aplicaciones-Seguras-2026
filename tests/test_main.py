@@ -55,7 +55,7 @@ def test_login_fallido(monkeypatch, caplog):
     response = client.post(
         "/login-demo",
         json={
-            "usuario": "mapa",
+            "usuario": "chuntaro",
             "password": "clave_incorrecta"
         }
     )
@@ -72,8 +72,8 @@ def test_login_correcto(monkeypatch):
     response = client.post(
         "/login-demo",
         json={
-            "usuario": "usuario_prueba",
-            "password": "clave_ficticia_123"
+            "usuario": "chuntaro",
+            "password": "Res-vacamonte26"
         }
     )
 
