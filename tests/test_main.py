@@ -45,3 +45,53 @@ def test_security_headers():
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["X-Frame-Options"] == "DENY"
     assert response.headers["Strict-Transport-Security"] == "max-age=31536000"
+
+
+    def test_login_fallido(monkeypatch, caplog):
+    monkeypatch.setenv("DEMO_USER", "usuario_prueba")
+    monkeypatch.setenv("DEMO_PASSWORD", "clave_ficticia_123")
+
+    response = client.post(
+        "/login-demo",
+        json={
+            "usuario": "usuario_prueba",
+            "password": "clave_incorrecta"
+        }
+    )
+
+    assert response.status_code == 401
+    assert "login_fallido" in caplog.text
+    assert "clave_incorrecta" not in caplog.text
+
+
+def test_login_correcto(monkeypatch):
+    monkeypatch.setenv("DEMO_USER", "usuario_prueba")
+    monkeypatch.setenv("DEMO_PASSWORD", "clave_ficticia_123")
+
+    response = client.post(
+        "/login-demo",
+        json={
+            "usuario": "usuario_prueba",
+            "password": "clave_ficticia_123"
+        }
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "mensaje": "Inicio de sesión correcto"
+    }
+
+
+def test_login_sin_configuracion(monkeypatch):
+    monkeypatch.delenv("DEMO_USER", raising=False)
+    monkeypatch.delenv("DEMO_PASSWORD", raising=False)
+
+    response = client.post(
+        "/login-demo",
+        json={
+            "usuario": "usuario_prueba",
+            "password": "clave_incorrecta"
+        }
+    )
+
+    assert response.status_code == 503
