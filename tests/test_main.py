@@ -47,14 +47,15 @@ def test_security_headers():
     assert response.headers["Strict-Transport-Security"] == "max-age=31536000"
 
 
-    def test_login_fallido(monkeypatch, caplog):
-    monkeypatch.setenv("DEMO_USER", "usuario_prueba")
-    monkeypatch.setenv("DEMO_PASSWORD", "clave_ficticia_123")
+def test_login_fallido(monkeypatch, caplog):
+    monkeypatch.setenv("DEMO_USER", "chuntaro")
+    monkeypatch.setenv("DEMO_PASSWORD", "res-vacamonte26")
+    # ...resto de la prueba, también con 4 espacios
 
     response = client.post(
         "/login-demo",
         json={
-            "usuario": "usuario_prueba",
+            "usuario": "mapa",
             "password": "clave_incorrecta"
         }
     )
@@ -65,8 +66,8 @@ def test_security_headers():
 
 
 def test_login_correcto(monkeypatch):
-    monkeypatch.setenv("DEMO_USER", "usuario_prueba")
-    monkeypatch.setenv("DEMO_PASSWORD", "clave_ficticia_123")
+    monkeypatch.setenv("DEMO_USER", "chuntaro")
+    monkeypatch.setenv("DEMO_PASSWORD", "Res-vacamonte26")
 
     response = client.post(
         "/login-demo",
