@@ -3,8 +3,6 @@ title = "Configuracion Gitleaks - Aplicaciones Seguras"
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Credenciales ficticias de prueba en tests/test_main.py"
-targetRules = ["generic-api-key"]
-paths = ['^tests/test_main\.py$']
-
+[allowlist]
+description = "Pruebas unitarias con DEMO_PASSWORD ficticio"
+regexes = ['monkeypatch\.setenv\("DEMO_PASSWORD"']
