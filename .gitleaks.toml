@@ -1,0 +1,12 @@
+title = "Configuracion Gitleaks - Aplicaciones Seguras"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Contrasena ficticia utilizada en pruebas de Python"
+targetRules = ["generic-api-key"]
+paths = ['''^tests/test_main\.py$''']
+regexTarget = "secret"
+regexes = ['''^PruebaDemo2026$''']
+condition = "AND"
