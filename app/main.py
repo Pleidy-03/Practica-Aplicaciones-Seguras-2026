@@ -85,3 +85,13 @@ def get_module(module_id: int):
        log.warning("modulo_no_encontrado")    
        raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
+
+
+@app.post("/login-demo")
+def login_demo():
+    log.warning("login_fallido")
+
+    raise HTTPException(
+        status_code=401,
+        detail="Credenciales incorrectas"
+    )
