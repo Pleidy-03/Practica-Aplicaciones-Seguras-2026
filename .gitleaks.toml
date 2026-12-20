@@ -8,5 +8,5 @@ description = "Contrasena ficticia utilizada en pruebas de Python"
 targetRules = ["generic-api-key"]
 paths = ['''^tests/test_main\.py$''']
 regexTarget = "match"
-regexes = ['''"password"\s*:\s*"PruebaDemo2026"''']
+regexes = ['''PruebaDemo2026''']
 condition = "AND"
