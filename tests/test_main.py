@@ -48,14 +48,14 @@ def test_security_headers():
 
 
 def test_login_fallido(monkeypatch, caplog):
-    monkeypatch.setenv("DEMO_USER", "chuntaro")
-    monkeypatch.setenv("DEMO_PASSWORD", "res-vacamonte26")
-    # ...resto de la prueba, también con 4 espacios
+    monkeypatch.setenv("DEMO_USER", "usuario_demo")
+    monkeypatch.setenv("DEMO_PASSWORD", "PruebaDemo2026")
+    
 
     response = client.post(
         "/login-demo",
         json={
-            "usuario": "chuntaro",
+            "usuario": "usuario_demo",
             "password": "clave_incorrecta"
         }
     )
@@ -66,14 +66,14 @@ def test_login_fallido(monkeypatch, caplog):
 
 
 def test_login_correcto(monkeypatch):
-    monkeypatch.setenv("DEMO_USER", "chuntaro")
-    monkeypatch.setenv("DEMO_PASSWORD", "Res-vacamonte26")
+    monkeypatch.setenv("DEMO_USER", "usuario_demo")
+    monkeypatch.setenv("DEMO_PASSWORD", "PruebaDemo2026")
 
     response = client.post(
         "/login-demo",
         json={
-            "usuario": "chuntaro",
-            "password": "Res-vacamonte26"
+            "usuario": "usuario_demo",
+            "password": "PruebaDemo2026"
         }
     )
 
@@ -90,7 +90,7 @@ def test_login_sin_configuracion(monkeypatch):
     response = client.post(
         "/login-demo",
         json={
-            "usuario": "usuario_prueba",
+            "usuario": "usuario_demo",
             "password": "clave_incorrecta"
         }
     )
