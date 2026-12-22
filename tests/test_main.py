@@ -45,3 +45,10 @@ def test_security_headers():
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["X-Frame-Options"] == "DENY"
     assert response.headers["Strict-Transport-Security"] == "max-age=31536000"
+
+
+def test_login_fallido_no_registra_password(caplog):
+    response = client.post("/login", json={"usuario": "ana", "password": "dato-de-prueba"})
+    assert response.status_code == 401
+    assert "login_fallido" in caplog.text
+    assert "dato-de-prueba" not in caplog.text
