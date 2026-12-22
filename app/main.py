@@ -38,9 +38,10 @@ class Credenciales(BaseModel):
 
 
 @app.post("/login")
-def login(datos: Credenciales, request: Request):
-    # Demo sin usuarios reales: todo intento se rechaza
-    log.warning("login_fallido usuario=%r ruta=%s", datos.usuario, request.url.path)
+def login(datos: Credenciales):
+    # Demo sin usuarios reales: todo intento se rechaza.
+    # No se registran datos enviados por el cliente.
+    log.warning("login_fallido ruta=/login")
     raise HTTPException(status_code=401, detail="Credenciales inválidas")
 
 
