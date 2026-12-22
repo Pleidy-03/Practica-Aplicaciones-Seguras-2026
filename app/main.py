@@ -3,6 +3,7 @@ import logging
 #Solo para comprobar que funciona el action
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s %(message)s"
@@ -29,6 +30,19 @@ async def registrar_error_500(request: Request, exc: Exception):
         status_code=500,
         content={"detail": "Error interno del servidor"}
     )
+
+
+class Credenciales(BaseModel):
+    usuario: str
+    password: str
+
+
+@app.post("/login")
+def login(datos: Credenciales, request: Request):
+    # Demo sin usuarios reales: todo intento se rechaza
+    log.warning("login_fallido usuario=%r ruta=%s", datos.usuario, request.url.path)
+    raise HTTPException(status_code=401, detail="Credenciales inválidas")
+
 
 @app.get("/health")
 def health():
